@@ -21,3 +21,9 @@ El motor distingue arranque, actividad audiovisual, salida, retorno al menú, re
 Las tandas avanzan de 10 a 25, 50 y 100 cuando se completa la tanda y al menos el 90 % aprueba. Las exclusiones y los aplazamientos se informan por separado. Las métricas incluyen espera y reposo. La estimación de vaciado de la cola se basa en ejecuciones terminadas. La tasa de aprobaciones y la de recuperaciones miden resultados distintos. Un bloqueo suspende la estimación.
 
 El arranque del servicio y la prueba de encendido en frío requieren evidencias separadas.
+
+## Registro y tiempo restante
+
+El lector envía muestras a una cola acotada con escritura en un hilo separado. El cierre verifica la persistencia. La saturación, la pérdida de cobertura y los errores de escritura requieren revisión. Un informe tardío no corrige un intervalo sin vigilancia.
+
+Las tasas acumuladas incluyen la espera inicial. La proyección de la sesión utiliza los intervalos de trabajos cerrados con restauración comprobada, incluidos fallos. Resta la parte transcurrida del trabajo activo. No multiplica por cada juego el reposo ya completado ni predice futuras pausas.

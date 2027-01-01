@@ -1,7 +1,7 @@
 """Prioridad de restauración y recuperación del ejecutor digital."""
 HUMANA = frozenset(('ENTRADA_REAL','ENTRADA_HID_O_LONGITUD','AXIS','INPUT',
                    'FOCO','USO_HUMANO','HELD_INPUT','OFF_CENTER','ES_NOT_FOREGROUND'))
-REQUIERE_REVISION = frozenset(('RESTAURACION','CIERRE','PROCESO_INCORRECTO','PROCESO_AJENO',
+REQUIERE_REVISION = frozenset(('PERDIDA_HID','REGISTRO_HID','LECTOR_NO_FIABLE','COLA_HID_ATRASADA','SYN_DROPPED','RESTAURACION','CIERRE','PROCESO_INCORRECTO','PROCESO_AJENO',
                              'ALCANCE_EFECTIVO','ALCANCE_INVALIDADO'))
 ADMITE_REPOSO_NUEVO = HUMANA | {'PAUSA','ESCALADO_EN_REVISION'}
 
@@ -27,3 +27,5 @@ if __name__ == '__main__':
     assert resolver_cierre(True, 'CIERRE', 'ENTRADA_REAL', True) == 'CIERRE'
     assert estado_interrupcion('FOCO') == 'INTERRUPTED'
     assert 'RESTAURACION' not in ADMITE_REPOSO_NUEVO
+    assert 'PERDIDA_HID' in REQUIERE_REVISION
+    assert 'REGISTRO_HID' not in ADMITE_REPOSO_NUEVO
